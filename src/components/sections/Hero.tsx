@@ -10,9 +10,9 @@ export function Hero() {
           Fast, scalable, and ready for production.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors">
-            Get Started
-          </button>
+          <a href="/dashboard" className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors text-center">
+            View Dashboard
+          </a>
           <button className="px-8 py-3 border border-gray-600 hover:border-gray-500 text-gray-300 hover:text-white font-semibold rounded-lg transition-colors">
             Learn More
           </button>

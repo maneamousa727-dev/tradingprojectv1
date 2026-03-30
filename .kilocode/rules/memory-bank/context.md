@@ -16,6 +16,10 @@ The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. I
 - [x] Recipe system for common features
 - [x] Basic landing page with Header, Hero, Features, and Footer components
 - [x] Component directory structure (ui/, layout/, sections/)
+- [x] SQLite database with Drizzle ORM
+- [x] Database schema with users and posts tables
+- [x] API routes for users and posts CRUD operations
+- [x] Dashboard page with database integration
 - [x] Responsive design with modern styling
 
 ## Current Structure
@@ -23,12 +27,20 @@ The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. I
 | File/Directory | Purpose | Status |
 |----------------|---------|--------|
 | `src/app/page.tsx` | Home page with landing page components | ✅ Ready |
+| `src/app/dashboard/page.tsx` | Dashboard with database data display | ✅ Ready |
+| `src/app/api/users/route.ts` | Users API endpoints | ✅ Ready |
+| `src/app/api/posts/route.ts` | Posts API endpoints | ✅ Ready |
 | `src/app/layout.tsx` | Root layout | ✅ Ready |
 | `src/app/globals.css` | Global styles | ✅ Ready |
 | `src/components/layout/Header.tsx` | Navigation header | ✅ Ready |
 | `src/components/layout/Footer.tsx` | Site footer | ✅ Ready |
 | `src/components/sections/Hero.tsx` | Hero section | ✅ Ready |
 | `src/components/sections/Features.tsx` | Features showcase | ✅ Ready |
+| `src/db/schema.ts` | Database schema definitions | ✅ Ready |
+| `src/db/index.ts` | Database client configuration | ✅ Ready |
+| `src/db/migrate.ts` | Database migration script | ✅ Ready |
+| `src/db/migrations/` | Generated database migrations | ✅ Ready |
+| `drizzle.config.ts` | Drizzle ORM configuration | ✅ Ready |
 | `.kilocode/` | AI context & recipes | ✅ Ready |
 
 ## Current Focus
@@ -93,3 +105,4 @@ export async function GET() {
 |------|---------|
 | Initial | Template created with base setup |
 | 2026-03-30 | Built complete landing page with Header, Hero, Features, and Footer components |
+| 2026-03-30 | Added SQLite database with Drizzle ORM, API routes, and dashboard |
