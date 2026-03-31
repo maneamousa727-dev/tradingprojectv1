@@ -1,3 +1,5 @@
+'use client';
+
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { BotCard } from '@/components/bots/BotCard';
 import { useBotsStore } from '@/stores/botsStore';

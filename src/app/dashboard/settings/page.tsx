@@ -1,3 +1,5 @@
+'use client';
+
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { useTradingStore } from '@/stores/tradingStore';
 import { User, Key, Bell, Shield, Globe, Palette, Database, Link, Save } from 'lucide-react';

@@ -1,3 +1,5 @@
+'use client';
+
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { TradingChart } from '@/components/charts/TradingChart';
 import { ChartToolbar } from '@/components/charts/ChartToolbar';

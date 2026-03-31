@@ -1,3 +1,5 @@
+'use client';
+
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Bell, Search, Filter, Plus, Trash2, Edit, ChevronRight } from 'lucide-react';
 import { useState } from 'react';

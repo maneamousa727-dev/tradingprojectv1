@@ -1,3 +1,5 @@
+'use client';
+
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Play, Settings, Download, FileText, TrendingUp, TrendingDown, BarChart2 } from 'lucide-react';
 import { useState } from 'react';

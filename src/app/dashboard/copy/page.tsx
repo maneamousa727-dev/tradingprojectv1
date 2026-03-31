@@ -1,3 +1,5 @@
+'use client';
+
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { TraderCard } from '@/components/copy/TraderCard';
 import { CopiedTrader } from '@/types/copy';
