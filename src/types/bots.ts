@@ -1,14 +1,16 @@
-export type BotType = 'DCA' | 'GRID' | 'SIGNAL' | 'AI';
-export type BotStatus = 'RUNNING' | 'PAUSED' | 'STOPPED' | 'ERROR';
-export type TradeDirection = 'LONG' | 'SHORT';
+export type BotType = 'DCA' | 'GRID' | 'SIGNAL' | 'AI' | 'ARBITRAGE' | 'HEDGE' | 'MARTINGALE';
+export type BotStatus = 'RUNNING' | 'PAUSED' | 'STOPPED' | 'ERROR' | 'STARTING';
+export type BotDirection = 'LONG' | 'SHORT' | 'BOTH';
+export type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'AGGRESSIVE';
 
 export interface Bot {
   id: string;
   name: string;
+  description: string;
   type: BotType;
   status: BotStatus;
   symbol: string;
-  direction: TradeDirection;
+  direction: BotDirection;
   baseOrderSize: number;
   safetyOrderSize: number;
   maxSafetyOrders: number;
@@ -18,7 +20,11 @@ export interface Bot {
   totalInvested: number;
   totalProfit: number;
   dealsCount: number;
+  activeDeals: number;
   winRate: number;
+  avgTradeDuration: number;
+  riskLevel: RiskLevel;
+  profitChart: number[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -26,12 +32,16 @@ export interface Bot {
 export interface BotDeal {
   id: string;
   botId: string;
+  botName: string;
   symbol: string;
   side: 'BUY' | 'SELL';
   amount: number;
   price: number;
+  cost: number;
   profit: number;
-  status: 'OPEN' | 'CLOSED';
+  profitPercent: number;
+  status: 'OPEN' | 'CLOSED' | 'CANCELLED';
+  safetyOrdersUsed: number;
   openedAt: Date;
   closedAt?: Date;
 }
@@ -50,6 +60,7 @@ export interface BotConfig {
   cooldownAfterStop: number;
   trailingStopEnabled: boolean;
   trailingDeviation: number;
+  enabled: boolean;
 }
 
 export interface DCABotConfig extends BotConfig {
@@ -57,6 +68,7 @@ export interface DCABotConfig extends BotConfig {
   martingaleCoefficient: number;
   useOrderStepScale: boolean;
   orderStepScalePercent: number;
+  maxPositionSize: number;
 }
 
 export interface GridBotConfig extends BotConfig {
@@ -65,14 +77,17 @@ export interface GridBotConfig extends BotConfig {
   gridStep: number;
   gridStartPrice: number;
   gridEndPrice: number;
+  isLong: boolean;
 }
 
 export interface AIBotConfig extends BotConfig {
   type: 'AI';
+  model: string;
   confidenceThreshold: number;
   indicators: string[];
   maxPositionSize: number;
-  riskLevel: 'LOW' | 'MEDIUM' | 'HIGH';
+  riskLevel: RiskLevel;
+  autoAdjust: boolean;
 }
 
 export interface SignalBotConfig extends BotConfig {
@@ -80,4 +95,45 @@ export interface SignalBotConfig extends BotConfig {
   signalSource: string;
   minConfidence: number;
   executeOnSignal: boolean;
+}
+
+export interface ArbitrageBotConfig extends BotConfig {
+  type: 'ARBITRAGE';
+  exchange1: string;
+  exchange2: string;
+  minSpread: number;
+}
+
+export interface BotTemplate {
+  id: string;
+  name: string;
+  type: BotType;
+  description: string;
+  riskLevel: RiskLevel;
+  expectedReturn: number;
+  winRate: number;
+  config: Partial<BotConfig>;
+  isPremium: boolean;
+  downloads: number;
+  rating: number;
+  author: string;
+}
+
+export interface BotAnalytics {
+  botId: string;
+  totalTrades: number;
+  winningTrades: number;
+  losingTrades: number;
+  winRate: number;
+  profitFactor: number;
+  sharpeRatio: number;
+  maxDrawdown: number;
+  avgWin: number;
+  avgLoss: number;
+  largestWin: number;
+  largestLoss: number;
+  consecutiveWins: number;
+  consecutiveLosses: number;
+  avgHoldingTime: number;
+  profitDistribution: { range: string; count: number }[];
 }
