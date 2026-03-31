@@ -12,13 +12,19 @@ TradeFlow Pro MAX is a comprehensive trading platform combining features from Tr
 - [x] Comprehensive type system (trading, agents, bots, copy, signals, chart)
 - [x] Zustand stores (trading, bots, agents, chart) with sample data
 - [x] AI Agents system page with 8 agent types
-- [x] Advanced ECharts candlestick chart with MA, BB, MACD, Volume
+- [x] Advanced ECharts candlestick chart with MA, BB, MACD, RSI, Volume
 - [x] Professional trading dashboard with order panel
 - [x] Bots management with 7 types (DCA, Grid, AI, Signal, Arbitrage, Hedge, Martingale)
 - [x] Copy trading marketplace with trader profiles
 - [x] Portfolio analytics with ECharts pie and line charts
 - [x] Settings page with account, API, notifications, security, appearance, language
 - [x] Dashboard home page with stats cards and performance charts
+- [x] Binance API client with HMAC-SHA256 signing (REST API)
+- [x] Binance WebSocket client for real-time streaming
+- [x] 100+ Technical indicators engine (MA, EMA, RSI, MACD, BB, Ichimoku, etc.)
+- [x] Multi-exchange API manager (Binance, Bybit, OKX, KuCoin, Gate.io)
+- [x] Enhanced chart with trade markers and SL/TP visualization
+- [x] Real data fetching from Binance API
 - [x] All pages pass typecheck and lint
 
 ## Current Structure
