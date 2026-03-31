@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js Template",
-  description: "A minimal Next.js starter template",
+  title: "TradeFlow Pro MAX",
+  description: "Advanced AI Trading Platform - Binance Integration",
 };
 
 export default function RootLayout({
